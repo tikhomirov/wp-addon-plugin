@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- New WP Tweaker toggle (`wptweaker_setting_49`): blocks the available translations API requests to `api.wordpress.org`. WordPress 7.0 requests that list on every login form render, so sites without external network access waited for the transport timeout on each login.
+
 ## [1.6.1] — 2026-11-16
 
 ### Changed

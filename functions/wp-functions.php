@@ -157,6 +157,31 @@ function wptweaker_block_wordpress_org_requests($preempt, $parsed_args, $url)
     return $preempt;
 }
 
+/**
+ * Stop the translations API requests. WordPress 7.0 asks api.wordpress.org for
+ * the available translations on every login form render; without external
+ * network access each request waits for the transport timeout.
+ */
+function wptweaker_setting_49()
+{
+    add_filter('pre_http_request', 'wptweaker_block_translation_api_requests', 10, 3);
+}
+
+function wptweaker_block_translation_api_requests($preempt, $parsed_args, $url)
+{
+    $host = mb_strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+    $path = (string) wp_parse_url($url, PHP_URL_PATH);
+
+    if ($host === 'api.wordpress.org' && str_starts_with($path, '/translations/')) {
+        return new WP_Error(
+            'wptweaker_translation_blocked',
+            __('Available translations request blocked by wp-addon tweak.', 'wp-addon'),
+        );
+    }
+
+    return $preempt;
+}
+
 function wptweaker_setting_10()
 {
     add_action('init', 'wptweaker_stop_frontend_heartbeat', 1);
