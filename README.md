@@ -5,7 +5,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8.2%2B-purple.svg)](https://php.net/)
 [![Tests](https://img.shields.io/badge/tests-309%20passed-green.svg)](https://github.com/rwsite/wp-addon-plugin/actions)
 
-Transforms a standard WordPress site into a faster, safer, and easier-to-manage installation. The plugin bundles **WP Tweaker** (48 performance and security tweaks), **Redirects**, **Cookie Banner**, **Markdown editor**, **Plugin catalog**, **Comment spam protection**, and admin utilities in one place.
+Transforms a standard WordPress site into a faster, safer, and easier-to-manage installation. The plugin bundles **WP Tweaker** (49 performance and security tweaks), **Redirects**, **Cookie Banner**, **Markdown editor**, **Plugin catalog**, **Comment spam protection**, and admin utilities in one place.
 
 ## Requirements
 
@@ -19,7 +19,7 @@ The plugin does **not** support PHP 7.x or WordPress versions below 6.6. CI runs
 
 ## Features
 
-### WP Tweaker — 48 toggles
+### WP Tweaker — 49 toggles
 
 Performance, security, and housekeeping tweaks grouped in admin settings. Each toggle is independent and can be enabled without touching code.
 

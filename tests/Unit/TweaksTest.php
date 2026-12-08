@@ -3,10 +3,10 @@
 require_once dirname(__DIR__, 2) . '/functions/wp-functions.php';
 
 describe('Tweaks config', function () {
-    it('registers 48 tweak options', function () {
+    it('registers 49 tweak options', function () {
         $tweaks = require dirname(__DIR__, 2) . '/src/Config/tweaks.php';
 
-        expect($tweaks)->toHaveCount(48);
+        expect($tweaks)->toHaveCount(49);
     });
 
     it('provides beginner description for every tweak', function () {
@@ -128,6 +128,25 @@ describe('wptweaker_block_wordpress_org_requests', function () {
         );
 
         expect($result)->toBeFalse();
+    });
+});
+
+describe('wptweaker_block_translation_api_requests', function () {
+    it('blocks the translations API on api.wordpress.org', function () {
+        $result = wptweaker_block_translation_api_requests(
+            false,
+            [],
+            'https://api.wordpress.org/translations/core/1.0/?version=7.0',
+        );
+
+        expect(is_wp_error($result))->toBeTrue();
+        expect($result->get_error_code())->toBe('wptweaker_translation_blocked');
+    });
+
+    it('keeps update checks and other hosts untouched', function () {
+        expect(wptweaker_block_translation_api_requests(false, [], 'https://api.wordpress.org/core/version-check/1.7/'))->toBeFalse();
+        expect(wptweaker_block_translation_api_requests(false, [], 'https://api.wordpress.org.example.com/translations/core/1.0/'))->toBeFalse();
+        expect(wptweaker_block_translation_api_requests(false, [], 'https://example.com/translations/core/1.0/'))->toBeFalse();
     });
 });
 

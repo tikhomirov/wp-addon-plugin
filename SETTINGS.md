@@ -377,6 +377,7 @@ lives in the `wp_addon_antispam_log` table and is pruned monthly by the
 - **Allow WebP**: `wptweaker_setting_34` - Enables WebP upload support
 - **Allow SVG**: `wptweaker_setting_35` - Enables SVG upload support
 - **Disable Browser Check**: `wptweaker_setting_36` - Removes browser compatibility warnings
+- **Block Translations API**: `wptweaker_setting_49` - Stops requests for the available translations list on api.wordpress.org (WordPress 7.0 asks for it on every login form render). Prevents long login waits on servers without external network access; installed languages keep working.
 
 ## Shortcodes and Widgets
 

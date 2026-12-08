@@ -305,4 +305,10 @@ return [
         true,
         __('Blocks requests to pixel.wp.com, stats.wp.com, and WordPress Events in the admin. Also disables WooCommerce/Jetpack tracking when those plugins are installed. Does not block core updates.', 'wp-addon'),
     ),
+    wptweaker_field(
+        'wptweaker_setting_49',
+        __('Block available translations API requests', 'wp-addon'),
+        false,
+        __('Stops WordPress from requesting the list of available translations from api.wordpress.org. WordPress 7.0 asks for it on every login form render, and without external network access every login waits for the transport timeout. Already installed languages keep working; the language list in the admin will be empty.', 'wp-addon'),
+    ),
 ];
