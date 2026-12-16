@@ -478,16 +478,91 @@ final class Restorer
     }
 
     /**
-     * Strip comments from finished statement.
+     * Strip SQL comments from a finished statement.
+     *
+     * Must be string-literal aware: dump data often contains
+     * block comments (CSS/JS, code samples) inside quoted values.
+     * A regex-based strip would delete that data and break tuples.
      */
     public function strip_comments(string $statement): string
     {
-        // Comments help humans; MySQL skips them —
-        // strip them for clean row counts.
-        $statement = preg_replace('#/\*.*?\*/#s', ' ', $statement) ?? $statement;
-        $statement = preg_replace('/^\s*(--|#).*$/m', '', $statement) ?? $statement;
+        $result = '';
+        $length = strlen($statement);
+        $index = 0;
+        $in_string = false;
 
-        return trim($statement);
+        while ($index < $length) {
+            $char = $statement[$index];
+            $next = $index + 1 < $length ? $statement[$index + 1] : '';
+
+            if ($in_string) {
+                $result .= $char;
+
+                if ($char === '\\' && $next !== '') {
+                    $result .= $next;
+                    $index += 2;
+
+                    continue;
+                }
+
+                if ($char === "'") {
+                    if ($next === "'") {
+                        $result .= $next;
+                        $index += 2;
+
+                        continue;
+                    }
+
+                    $in_string = false;
+                }
+
+                $index++;
+
+                continue;
+            }
+
+            if ($char === "'") {
+                $in_string = true;
+                $result .= $char;
+                $index++;
+
+                continue;
+            }
+
+            // Keep MySQL executable comments (/*! ... */) intact.
+            if ($char === '/' && $next === '*' && ($index + 2 >= $length || $statement[$index + 2] !== '!')) {
+                $end = strpos($statement, '*/', $index + 2);
+
+                if ($end === false) {
+                    break;
+                }
+
+                $result .= ' ';
+                $index = $end + 2;
+
+                continue;
+            }
+
+            // Line comment: "-- " (dash dash whitespace) or "#".
+            if (($char === '-' && $next === '-' && ($index + 2 >= $length || ctype_space($statement[$index + 2])))
+                || $char === '#'
+            ) {
+                $end = strpos($statement, "\n", $index);
+
+                if ($end === false) {
+                    break;
+                }
+
+                $index = $end + 1;
+
+                continue;
+            }
+
+            $result .= $char;
+            $index++;
+        }
+
+        return trim($result);
     }
 
     /**
